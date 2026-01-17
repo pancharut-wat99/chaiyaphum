@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ภาพอนาคตตำบลต้นแบบ | มหาวิทยาลัยราชภัฏชัยภูมิ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1a4b8c;
+            --deep-blue: #0d2e5a;
+            --royal-blue: #1e3a5f;
+            --gold: #d4af37;
+            --gold-light: #f0d87a;
+            --cream: #fef9e7;
+            --health-red: #C41E3A;
+            --education-purple: #7B2D8E;
+            --economic-green: #1D8348;
+            --social-orange: #D35400;
+            --environment-teal: #117A65;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background: linear-gradient(135deg, #fef9e7 0%, #fff8e1 50%, #fffde7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Thai Pattern Background */
+        .thai-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L35 15 L45 15 L37 22 L40 32 L30 26 L20 32 L23 22 L15 15 L25 15 Z' fill='%231a4b8c'/%3E%3C/svg%3E");
+        }
+
+        /* Decorative Top Border */
+        .top-border {
+            height: 8px;
+            background: linear-gradient(90deg, 
+                var(--health-red) 0%, var(--health-red) 20%,
+                var(--social-orange) 20%, var(--social-orange) 40%,
+                var(--gold) 40%, var(--gold) 60%,
+                var(--economic-green) 60%, var(--economic-green) 80%,
+                var(--primary-blue) 80%, var(--primary-blue) 100%
+            );
+            position: relative;
+            z-index: 100;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--primary-blue) 50%, var(--royal-blue) 100%);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50' cy='50' r='2' fill='%23ffffff' opacity='0.1'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid var(--gold);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo-text {
+            font-family: 'Prompt', sans-serif;
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            line-height: 1.2;
+        }
+
+        .title-section h1 {
+            font-family: 'Prompt', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .title-section .subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        .title-section .english-title {
+            color: var(--gold-light);
+            font-size: 1rem;
+            font-style: italic;
+            margin-top: 0.3rem;
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        .header-right .brand {
+            font-family: 'Prompt', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 3px;
+        }
+
+        .header-right .tagline {
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+            margin-top: 1rem;
+            font-size: 2rem;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Core Engine Section */
+        .core-engine {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--primary-blue) 100%);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(26, 75, 140, 0.3);
+        }
+
+        .core-engine::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .core-engine-content {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .core-circle {
+            position: relative;
+            width: 180px;
+            height: 180px;
+        }
+
+        .core-main {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2563a8 0%, #1a4b8c 100%);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid var(--gold);
+            box-shadow: 0 0 0 8px rgba(212, 175, 55, 0.2), 0 10px 40px rgba(0,0,0,0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 8px rgba(212, 175, 55, 0.2), 0 10px 40px rgba(0,0,0,0.3); }
+            50% { box-shadow: 0 0 0 16px rgba(212, 175, 55, 0.1), 0 10px 40px rgba(0,0,0,0.3); }
+        }
+
+        .core-main .label {
+            color: var(--gold);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .core-main .name {
+            color: white;
+            font-family: 'Prompt', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 0.5rem 0;
+        }
+
+        .core-main .icon {
+            font-size: 2rem;
+        }
+
+        /* Orbiting icons */
+        .orbit-icon {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: 3px solid;
+        }
+
+        .orbit-icon.health { top: -10px; left: 50%; transform: translateX(-50%); border-color: var(--health-red); background: var(--health-red); }
+        .orbit-icon.education { top: 30%; right: -15px; border-color: var(--education-purple); background: var(--education-purple); }
+        .orbit-icon.economic { bottom: -10px; left: 50%; transform: translateX(-50%); border-color: var(--economic-green); background: var(--economic-green); }
+        .orbit-icon.social { top: 30%; left: -15px; border-color: var(--social-orange); background: var(--social-orange); }
+        .orbit-icon.environment { bottom: 25%; left: -15px; border-color: var(--environment-teal); background: var(--environment-teal); }
+
+        .core-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .info-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .info-box:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .info-box h4 {
+            color: var(--gold);
+            font-family: 'Prompt', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-box p {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Prompt', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--deep-blue);
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title .subtitle {
+            color: #666;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .dimension-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .dimension-dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .dimension-dots span:hover {
+            transform: scale(1.5);
+        }
+
+        /* Dimension Cards */
+        .dimensions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dimensions-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto 2rem;
+        }
+
+        .dimension-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .dimension-card:nth-child(1) { animation-delay: 0.1s; }
+        .dimension-card:nth-child(2) { animation-delay: 0.2s; }
+        .dimension-card:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dimension-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .dimension-card.health { border-color: var(--health-red); }
+        .dimension-card.education { border-color: var(--education-purple); }
+        .dimension-card.economic { border-color: var(--economic-green); }
+        .dimension-card.social { border-color: var(--social-orange); }
+        .dimension-card.environment { border-color: var(--environment-teal); }
+
+        .card-header {
+            padding: 1.5rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+        }
+
+        .health .card-header { background: linear-gradient(135deg, var(--health-red) 0%, #a01830 100%); }
+        .education .card-header { background: linear-gradient(135deg, var(--education-purple) 0%, #5a1f6a 100%); }
+        .economic .card-header { background: linear-gradient(135deg, var(--economic-green) 0%, #145c32 100%); }
+        .social .card-header { background: linear-gradient(135deg, var(--social-orange) 0%, #a84300 100%); }
+        .environment .card-header { background: linear-gradient(135deg, var(--environment-teal) 0%, #0c5a4d 100%); }
+
+        .card-header-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .card-titles h3 {
+            font-family: 'Prompt', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .card-titles .subtitle {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .card-tagline {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 0.8rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .card-faculty {
+            padding: 0.8rem 1.5rem;
+            background: #f8f9fa;
+            border-bottom: 1px solid #eee;
+            font-size: 0.8rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-items {
+            padding: 1.5rem;
+        }
+
+        .card-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            padding: 0.5rem;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .card-item:hover {
+            background: #f8f9fa;
+        }
+
+        .item-number {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .health .item-number { background: var(--health-red); }
+        .education .item-number { background: var(--education-purple); }
+        .economic .item-number { background: var(--economic-green); }
+        .social .item-number { background: var(--social-orange); }
+        .environment .item-number { background: var(--environment-teal); }
+
+        .item-text {
+            font-size: 0.9rem;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        /* Target Section */
+        .target-section {
+            background: linear-gradient(135deg, var(--economic-green) 0%, #145c32 100%);
+            border-radius: 20px;
+            padding: 2rem 3rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 15px 50px rgba(29, 131, 72, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .target-section::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-50%) translateY(-50%) rotate(0deg); }
+            100% { transform: translateX(-50%) translateY(-50%) rotate(360deg); }
+        }
+
+        .target-content {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .target-icon {
+            font-size: 3.5rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .target-text h3 {
+            font-family: 'Prompt', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .target-text p {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .target-icons {
+            font-size: 2.5rem;
+            display: flex;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* SDGs Section */
+        .sdgs-section {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, #1a3a5c 50%, #0f2844 100%);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sdgs-section::before {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+        }
+
+        .sdgs-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sdgs-title h3 {
+            font-family: 'Prompt', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .sdgs-title p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .sdgs-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sdg-badge {
+            aspect-ratio: 1;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .sdg-badge:hover {
+            transform: scale(1.15) rotate(5deg);
+            z-index: 10;
+        }
+
+        .sdg-badge .tooltip {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 400;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .sdg-badge:hover .tooltip {
+            opacity: 1;
+        }
+
+        .sdgs-count {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--deep-blue) 100%);
+            color: white;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-left p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .footer-left .address {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 0.3rem;
+        }
+
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-right .label {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .footer-dots {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .footer-dots span {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+        }
+
+        .bottom-border {
+            height: 6px;
+            background: linear-gradient(90deg, 
+                var(--health-red) 0%, var(--health-red) 20%,
+                var(--social-orange) 20%, var(--social-orange) 40%,
+                var(--gold) 40%, var(--gold) 60%,
+                var(--economic-green) 60%, var(--economic-green) 80%,
+                var(--primary-blue) 80%, var(--primary-blue) 100%
+            );
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .dimensions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .dimensions-grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .core-engine-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .core-circle {
+                margin: 0 auto;
+            }
+            
+            .sdgs-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo-section {
+                flex-direction: column;
+            }
+            
+            .header-right {
+                text-align: center;
+            }
+            
+            .title-section h1 {
+                font-size: 2rem;
+            }
+            
+            .dimensions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .core-info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .target-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="thai-pattern"></div>
+    <div class="top-border"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">
+                    <span class="logo-text">มรภ.</span>
+                    <span class="logo-text">ชัยภูมิ</span>
+                </div>
+                <div class="title-section">
+                    <p class="subtitle">มหาวิทยาลัยราชภัฏชัยภูมิ | Chaiyaphum Rajabhat University</p>
+                    <h1>ภาพอนาคตตำบลต้นแบบ</h1>
+                    <p class="english-title">🌾 A Vision of Model Subdistrict for the Future</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="brand">CHAIYAPHUM</div>
+                <div class="tagline">SUSTAINABLE COMMUNITY MODEL</div>
+                <div class="header-icons">🏡 🌾 👨‍👩‍👧‍👦 🌳</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Core Engine Section -->
+        <section class="core-engine reveal">
+            <div class="core-engine-content">
+                <div class="core-circle">
+                    <div class="core-main">
+                        <span class="label">✦ THE CORE ENGINE ✦</span>
+                        <span class="name">มหาวิทยาลัย<br>ราชภัฏชัยภูมิ</span>
+                        <span class="icon">🎓</span>
+                    </div>
+                    <div class="orbit-icon health">❤️</div>
+                    <div class="orbit-icon education">📚</div>
+                    <div class="orbit-icon economic">💰</div>
+                    <div class="orbit-icon social">🤝</div>
+                    <div class="orbit-icon environment">🌳</div>
+                </div>
+                <div class="core-info-grid">
+                    <div class="info-box">
+                        <h4>🔬 Local Research</h4>
+                        <p>วิจัยท้องถิ่น เทคโนโลยีที่เหมาะสม แก้ไขปัญหาชุมชน</p>
+                    </div>
+                    <div class="info-box">
+                        <h4>💡 Learning Innovation Platform</h4>
+                        <p>แพลตฟอร์มนวัตกรรมการเรียนรู้ตลอดชีวิต</p>
+                    </div>
+                    <div class="info-box">
+                        <h4>👨‍🌾 Community Innovators</h4>
+                        <p>สร้างนวัตกรชุมชน ยกระดับคุณภาพชีวิต</p>
+                    </div>
+                    <div class="info-box">
+                        <h4>🔗 Value Chain Development</h4>
+                        <p>พัฒนาห่วงโซ่คุณค่า มาตรฐานคุณภาพ การค้าที่เป็นธรรม</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Title -->
+        <div class="section-title reveal">
+            <h2>🎯 5 มิติการพัฒนาตำบลต้นแบบ</h2>
+            <p class="subtitle">Five Dimensions of Model Subdistrict Development</p>
+            <div class="dimension-dots">
+                <span style="background: var(--health-red);"></span>
+                <span style="background: var(--education-purple);"></span>
+                <span style="background: var(--economic-green);"></span>
+                <span style="background: var(--social-orange);"></span>
+                <span style="background: var(--environment-teal);"></span>
+            </div>
+        </div>
+
+        <!-- Dimension Cards - Top Row -->
+        <div class="dimensions-grid">
+            <!-- Health -->
+            <div class="dimension-card health">
+                <div class="card-header">
+                    <div class="card-header-content">
+                        <div class="card-icon">🏥</div>
+                        <div class="card-titles">
+                            <h3>มิติด้านสุขภาพ</h3>
+                            <p class="subtitle">Health Dimension</p>
+                        </div>
+                    </div>
+                    <span class="card-tagline">✨ สุขภาพดีอย่างยั่งยืน</span>
+                </div>
+                <div class="card-faculty">
+                    <span>📍</span> คณะพยาบาลศาสตร์ และ คณะศิลปศาสตร์และวิทยาศาสตร์
+                </div>
+                <div class="card-items">
+                    <div class="card-item"><span class="item-number">1</span><span class="item-text">ผู้สูงอายุพฤติพลัง (Active aging)</span></div>
+                    <div class="card-item"><span class="item-number">2</span><span class="item-text">ภาวะสุขภาพจิต ซึมเศร้า</span></div>
+                    <div class="card-item"><span class="item-number">3</span><span class="item-text">ลด/ชะลอภาวะสมองเสื่อม</span></div>
+                    <div class="card-item"><span class="item-number">4</span><span class="item-text">โรคไม่ติดต่อเรื้อรัง (NCDs)</span></div>
+                    <div class="card-item"><span class="item-number">5</span><span class="item-text">เครือข่ายเฝ้าระวังโรคอุบัติใหม่</span></div>
+                    <div class="card-item"><span class="item-number">6</span><span class="item-text">ราชภัฏสร้าง/ส่งเสริมอาชีพด้านสุขภาพ</span></div>
+                    <div class="card-item"><span class="item-number">7</span><span class="item-text">ลดโรคลดพุงสำหรับวัยทำงาน</span></div>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="dimension-card education">
+                <div class="card-header">
+                    <div class="card-header-content">
+                        <div class="card-icon">📚</div>
+                        <div class="card-titles">
+                            <h3>มิติด้านการศึกษา</h3>
+                            <p class="subtitle">Education Dimension</p>
+                        </div>
+                    </div>
+                    <span class="card-tagline">✨ การเรียนรู้ตลอดชีวิต</span>
+                </div>
+                <div class="card-faculty">
+                    <span>📍</span> คณะครุศาสตร์และการพัฒนามนุษย์ และ สำนักส่งเสริมวิชาการฯ
+                </div>
+                <div class="card-items">
+                    <div class="card-item"><span class="item-number">1</span><span class="item-text">หลักสูตรท้องถิ่นตามบริบทโรงเรียน/ท้องถิ่น ส่งเสริมการเรียนรู้ทุกช่วงวัย</span></div>
+                    <div class="card-item"><span class="item-number">2</span><span class="item-text">ส่งเสริมความเป็นเลิศทางภาษาอังกฤษ/เทคโนโลยีดิจิทัล ในชีวิตชุมชน</span></div>
+                    <div class="card-item"><span class="item-number">3</span><span class="item-text">ยกระดับผลการทดสอบระดับชาติ NT RT O-NET ของนักเรียนในตำบล</span></div>
+                    <div class="card-item"><span class="item-number">4</span><span class="item-text">ใช้ PTRU Model ในแหล่งฝึกประสบการณ์พื้นที่ตำบลเป้าหมาย</span></div>
+                </div>
+            </div>
+
+            <!-- Economic -->
+            <div class="dimension-card economic">
+                <div class="card-header">
+                    <div class="card-header-content">
+                        <div class="card-icon">💰</div>
+                        <div class="card-titles">
+                            <h3>มิติเศรษฐกิจ</h3>
+                            <p class="subtitle">Economic Dimension</p>
+                        </div>
+                    </div>
+                    <span class="card-tagline">✨ เศรษฐกิจฐานรากมั่นคง</span>
+                </div>
+                <div class="card-faculty">
+                    <span>📍</span> คณะศิลปศาสตร์และวิทยาศาสตร์ และ สำนักส่งเสริมวิชาการฯ
+                </div>
+                <div class="card-items">
+                    <div class="card-item"><span class="item-number">1</span><span class="item-text">ต้นแบบยกระดับเศรษฐกิจฐานรากด้วย BCG MODEL</span></div>
+                    <div class="card-item"><span class="item-number">2</span><span class="item-text">ผลิตภัณฑ์ผ้าและสิ่งทอพื้นถิ่นสู่มาตรฐานสากล</span></div>
+                    <div class="card-item"><span class="item-number">3</span><span class="item-text">นวัตกรรม Plant-based food เพื่อการพาณิชย์</span></div>
+                    <div class="card-item"><span class="item-number">4</span><span class="item-text">ยกระดับการแปรรูปเส้นใยจากพืชพื้นถิ่น</span></div>
+                    <div class="card-item"><span class="item-number">5</span><span class="item-text">นวัตกรรม IoT เฝ้าระวังผลิตผลเกษตรอัจฉริยะ</span></div>
+                    <div class="card-item"><span class="item-number">6</span><span class="item-text">ยกระดับผลิตภัณฑ์ชุมชน Premium สู่แพลตฟอร์มออนไลน์</span></div>
+                    <div class="card-item"><span class="item-number">7</span><span class="item-text">เครือข่ายความร่วมมือชุมชนและมหาวิทยาลัย</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dimension Cards - Bottom Row -->
+        <div class="dimensions-grid-2">
+            <!-- Social -->
+            <div class="dimension-card social">
+                <div class="card-header">
+                    <div class="card-header-content">
+                        <div class="card-icon">🤝</div>
+                        <div class="card-titles">
+                            <h3>มิติสังคม</h3>
+                            <p class="subtitle">Social Dimension</p>
+                        </div>
+                    </div>
+                    <span class="card-tagline">✨ สังคมเข้มแข็ง</span>
+                </div>
+                <div class="card-faculty">
+                    <span>📍</span> คณะศิลปศาสตร์และวิทยาศาสตร์ และ สำนักส่งเสริมวิชาการฯ
+                </div>
+                <div class="card-items">
+                    <div class="card-item"><span class="item-number">1</span><span class="item-text">ยกระดับนวัตกรรมชุมชนด้วยกระบวนการวิศวกรสังคม</span></div>
+                    <div class="card-item"><span class="item-number">2</span><span class="item-text">โครงการเพิ่มศักยภาพนักศึกษา มรภ.ชัยภูมิ ด้านการดูแลผู้สูงอายุ</span></div>
+                    <div class="card-item"><span class="item-number">3</span><span class="item-text">โครงการชุมชนดิจิทัล เพื่อรองรับสังคมศตวรรษที่ 21</span></div>
+                    <div class="card-item"><span class="item-number">4</span><span class="item-text">นวัตกรรมฐานทุนชุมชน "แผนที่เดินดิน" ส่งเสริมการท่องเที่ยวเชิงเกษตร</span></div>
+                </div>
+            </div>
+
+            <!-- Environment -->
+            <div class="dimension-card environment">
+                <div class="card-header">
+                    <div class="card-header-content">
+                        <div class="card-icon">🌳</div>
+                        <div class="card-titles">
+                            <h3>มิติสิ่งแวดล้อม</h3>
+                            <p class="subtitle">Environment Dimension</p>
+                        </div>
+                    </div>
+                    <span class="card-tagline">✨ สิ่งแวดล้อมยั่งยืน</span>
+                </div>
+                <div class="card-faculty">
+                    <span>📍</span> คณะศิลปศาสตร์และวิทยาศาสตร์ และ สำนักส่งเสริมวิชาการฯ
+                </div>
+                <div class="card-items">
+                    <div class="card-item"><span class="item-number">1</span><span class="item-text">ศูนย์การเรียนรู้พัฒนาการบริหารจัดการทรัพยากรชุมชนอย่างยั่งยืน</span></div>
+                    <div class="card-item"><span class="item-number">2</span><span class="item-text">การบริหารจัดการขยะมูลฝอยแบบครบวงจรโดยชุมชน</span></div>
+                    <div class="card-item"><span class="item-number">3</span><span class="item-text">สร้างเสริมความมั่นคงทางอาหารผ่านการจัดการป่าชุมชนอย่างมีส่วนร่วม</span></div>
+                    <div class="card-item"><span class="item-number">4</span><span class="item-text">ชุมชนแห่งการเรียนรู้เพื่อรับมือการเปลี่ยนแปลงสภาพอากาศ</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Target Section -->
+        <section class="target-section reveal">
+            <div class="target-content">
+                <span class="target-icon">🎯</span>
+                <div class="target-text">
+                    <h3>เป้าหมาย: ราชภัฏแพร์ 2027</h3>
+                    <p>ร่วมจัดแสดงผลงานโมเดลขจัดความยากจน เครือข่าย มรภ. ในงานราชภัฏแพร์</p>
+                </div>
+            </div>
+            <div class="target-icons">🏆 🎪 🤝</div>
+        </section>
+
+        <!-- SDGs Section -->
+        <section class="sdgs-section reveal">
+            <div class="sdgs-title">
+                <h3>🌍 ตอบโจทย์เป้าหมายการพัฒนาที่ยั่งยืน</h3>
+                <p>Sustainable Development Goals (SDGs)</p>
+            </div>
+            <div class="sdgs-grid">
+                <div class="sdg-badge" style="background: #e5243b;">1<span class="tooltip">ยุติความยากจน</span></div>
+                <div class="sdg-badge" style="background: #dda63a;">2<span class="tooltip">ขจัดความหิวโหย</span></div>
+                <div class="sdg-badge" style="background: #4c9f38;">3<span class="tooltip">สุขภาพและความเป็นอยู่ที่ดี</span></div>
+                <div class="sdg-badge" style="background: #c5192d;">4<span class="tooltip">การศึกษาที่มีคุณภาพ</span></div>
+                <div class="sdg-badge" style="background: #ff3a21;">5<span class="tooltip">ความเท่าเทียมทางเพศ</span></div>
+                <div class="sdg-badge" style="background: #26bde2;">6<span class="tooltip">น้ำสะอาดและสุขาภิบาล</span></div>
+                <div class="sdg-badge" style="background: #fcc30b;">7<span class="tooltip">พลังงานสะอาด</span></div>
+                <div class="sdg-badge" style="background: #a21942;">8<span class="tooltip">การจ้างงานที่มีคุณค่า</span></div>
+                <div class="sdg-badge" style="background: #fd6925;">9<span class="tooltip">อุตสาหกรรม นวัตกรรม</span></div>
+                <div class="sdg-badge" style="background: #dd1367;">10<span class="tooltip">ลดความเหลื่อมล้ำ</span></div>
+                <div class="sdg-badge" style="background: #fd9d24;">11<span class="tooltip">เมืองและชุมชนยั่งยืน</span></div>
+                <div class="sdg-badge" style="background: #bf8b2e;">12<span class="tooltip">การผลิตและบริโภคยั่งยืน</span></div>
+                <div class="sdg-badge" style="background: #3f7e44;">13<span class="tooltip">รับมือการเปลี่ยนแปลงสภาพภูมิอากาศ</span></div>
+                <div class="sdg-badge" style="background: #56c02b;">15<span class="tooltip">อนุรักษ์ระบบนิเวศบนบก</span></div>
+                <div class="sdg-badge" style="background: #00689d;">16<span class="tooltip">สันติภาพและสถาบันเข้มแข็ง</span></div>
+                <div class="sdg-badge" style="background: #19486a;">17<span class="tooltip">ความร่วมมือเพื่อการพัฒนา</span></div>
+            </div>
+            <p class="sdgs-count">รวม 16 เป้าหมาย SDGs ที่โครงการตำบลต้นแบบสามารถตอบสนองได้</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-left">
+                <p>คณะอนุกรรมการด้านการพัฒนาท้องถิ่น มหาวิทยาลัยราชภัฏชัยภูมิ</p>
+                <p class="address">ตำบลนาฝาย อำเภอเมืองชัยภูมิ จังหวัดชัยภูมิ 36000</p>
+            </div>
+            <div class="footer-right">
+                <span class="label">5 มิติ การพัฒนา</span>
+                <div class="footer-dots">
+                    <span style="background: var(--health-red);"></span>
+                    <span style="background: var(--education-purple);"></span>
+                    <span style="background: var(--economic-green);"></span>
+                    <span style="background: var(--social-orange);"></span>
+                    <span style="background: var(--environment-teal);"></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="bottom-border"></div>
+
+    <script>
+        // Scroll reveal animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 150;
+
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', reveal);
+        window.addEventListener('load', reveal);
+
+        // SDG badge hover effect
+        document.querySelectorAll('.sdg-badge').forEach(badge => {
+            badge.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.15) rotate(5deg)';
+            });
+            badge.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+    </script>
+</body>
+</html>
